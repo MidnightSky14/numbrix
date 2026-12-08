@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "gen:levels": "node scripts/gen-levels.mjs"
+    "gen:levels": "node scripts/gen-levels.mjs",
+    "build:pages": "vite build --base=/numbrix/"
   },
   "dependencies": {
     "react": "^18.3.1",
