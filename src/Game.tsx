@@ -32,6 +32,13 @@ type Note = { tone: 'info' | 'warn'; text: string };
 const NO_PATH: number[] = [];
 const STATUS_BUDGET = 25000;
 
+function formatTime(ms: number): string {
+  const total = Math.max(0, Math.floor(ms / 1000));
+  const minutes = Math.floor(total / 60);
+  const seconds = total % 60;
+  return `${minutes}:${String(seconds).padStart(2, '0')}`;
+}
+
 const ARROWS: Record<string, [number, number]> = {
   ArrowUp: [-1, 0],
   ArrowDown: [1, 0],
@@ -59,6 +66,10 @@ export default function Game({
   const [note, setNote] = useState<Note | null>(null);
   const [showHelp, setShowHelp] = useState(true);
   const dragging = useRef(false);
+  // Stoppuhr je Level: Start beim ersten Zug, Stopp beim Sieg.
+  const [clock, setClock] = useState({ key: level.id, start: 0, ms: 0, done: false });
+  const clockMs = clock.key === level.id ? clock.ms : 0;
+  const clockRunning = clock.key === level.id && clock.start > 0 && !clock.done;
 
   const board = useMemo(
     () => buildBoard(level.rows, level.cols, level.barriers, level.clues),
@@ -99,7 +110,29 @@ export default function Game({
   useEffect(() => {
     setHints([]);
     setNote(null);
+    setClock({ key: level.id, start: 0, ms: 0, done: false });
   }, [level.id]);
+
+  useEffect(() => {
+    if (!clockRunning) return;
+    const id = window.setInterval(() => {
+      setClock((current) =>
+        current.start > 0 && !current.done
+          ? { ...current, ms: Date.now() - current.start }
+          : current,
+      );
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [clockRunning]);
+
+  useEffect(() => {
+    if (!win) return;
+    setClock((current) =>
+      current.start > 0 && !current.done
+        ? { ...current, ms: Date.now() - current.start, done: true }
+        : current,
+    );
+  }, [win]);
 
   useEffect(() => {
     if (win) onSolved(level.id);
@@ -108,6 +141,9 @@ export default function Game({
   const place = useCallback(
     (index: number) => {
       if (win) return;
+      if (filled === 0 && (board.clueCount === 0 || board.clueValues[index] === 1)) {
+        setClock({ key: level.id, start: Date.now(), ms: 0, done: false });
+      }
       updatePath((current) => {
         const position = current.indexOf(index);
         if (position >= 0) return current.slice(0, position);
@@ -128,7 +164,7 @@ export default function Game({
       setHints([]);
       setNote(null);
     },
-    [board, updatePath, win],
+    [board, filled, level.id, updatePath, win],
   );
 
   const undo = useCallback(() => {
@@ -141,7 +177,8 @@ export default function Game({
     updatePath(() => NO_PATH);
     setHints([]);
     setNote(null);
-  }, [updatePath]);
+    setClock({ key: level.id, start: 0, ms: 0, done: false });
+  }, [level.id, updatePath]);
 
   const revealHint = useCallback(() => {
     if (win) return;
@@ -255,6 +292,19 @@ export default function Game({
             <strong>{level.name}</strong>
           </div>
           <div className="meta-right">
+            <span
+              className={`timer${clockRunning ? ' timer-running' : ''}`}
+              aria-label={copy.time}
+              title={copy.time}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="13.5" r="7.5" />
+                <path d="M12 9.5v4.3l2.6 1.8" />
+                <path d="M9.2 2.6h5.6" />
+                <path d="M12 2.6v2.4" />
+              </svg>
+              {formatTime(clockMs)}
+            </span>
             <span className="meta-count">
               {filled} / {board.freeCount}
             </span>
@@ -404,6 +454,7 @@ export default function Game({
                         .replace('{n}', String(board.freeCount))
                         .replace('{k}', String(board.clueCount))}
                     </p>
+                    <p className="win-time">{copy.winTime.replace('{t}', formatTime(clockMs))}</p>
                     <div className="win-actions">
                       <button type="button" className="btn-soft" onClick={restart}>
                         {copy.winAgain}

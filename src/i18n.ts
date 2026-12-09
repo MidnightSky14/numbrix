@@ -46,6 +46,8 @@ export type Copy = {
   botLevel: string;
   newLevel: string;
   botThinking: string;
+  time: string;
+  winTime: string;
 };
 
 export const STRINGS: Record<Lang, Copy> = {
@@ -57,7 +59,7 @@ export const STRINGS: Record<Lang, Copy> = {
     tagline:
       'Die Zahlen liegen schon auf dem Feld. Verbinde sie der Reihe nach – und lass kein Feld offen.',
     cta: 'Feld öffnen & spielen',
-    ctaNote: '12 Level + Bot · kein Zeitlimit · keine Anmeldung',
+    ctaNote: '12 Level + Bot · kein Zeitdruck · keine Anmeldung',
     languageLabel: 'Sprache',
     back: 'Zurück',
     clear: 'Leeren',
@@ -89,6 +91,8 @@ export const STRINGS: Record<Lang, Copy> = {
     botLevel: 'Bot-Level',
     newLevel: 'Neues Level',
     botThinking: 'Der Bot baut ein neues Feld …',
+    time: 'Zeit',
+    winTime: 'Zeit: {t}',
   },
   en: {
     brand: 'Numbrix',
@@ -98,7 +102,7 @@ export const STRINGS: Record<Lang, Copy> = {
     tagline:
       'The numbers are already on the grid. Connect them in order – and leave no square empty.',
     cta: 'Open the grid & play',
-    ctaNote: '12 levels + bot · no timer · no sign-up',
+    ctaNote: '12 levels + bot · no time pressure · no sign-up',
     languageLabel: 'Language',
     back: 'Back',
     clear: 'Clear',
@@ -130,6 +134,8 @@ export const STRINGS: Record<Lang, Copy> = {
     botLevel: 'Bot level',
     newLevel: 'New level',
     botThinking: 'The bot is building a new grid …',
+    time: 'Time',
+    winTime: 'Time: {t}',
   },
   fr: {
     brand: 'Numbrix',
@@ -139,7 +145,7 @@ export const STRINGS: Record<Lang, Copy> = {
     tagline:
       'Les nombres sont déjà sur la grille. Relie-les dans l’ordre – sans laisser de case vide.',
     cta: 'Ouvrir la grille & jouer',
-    ctaNote: '12 niveaux + bot · sans chrono · sans inscription',
+    ctaNote: '12 niveaux + bot · sans pression · sans inscription',
     languageLabel: 'Langue',
     back: 'Retour',
     clear: 'Effacer',
@@ -171,6 +177,8 @@ export const STRINGS: Record<Lang, Copy> = {
     botLevel: 'Niveau du bot',
     newLevel: 'Nouveau niveau',
     botThinking: 'Le bot construit une nouvelle grille …',
+    time: 'Chrono',
+    winTime: 'Chrono : {t}',
   },
   ru: {
     brand: 'Numbrix',
@@ -179,7 +187,7 @@ export const STRINGS: Record<Lang, Copy> = {
     kicker: 'ГОЛОВОЛОМКА · БЕСКОНЕЧНЫЕ ПОЛЯ',
     tagline: 'Числа уже стоят на поле. Соедини их по порядку и заполни каждую клетку.',
     cta: 'Открыть поле и играть',
-    ctaNote: '12 уровней + бот · без таймера · без регистрации',
+    ctaNote: '12 уровней + бот · без спешки · без регистрации',
     languageLabel: 'Язык',
     back: 'Назад',
     clear: 'Очистить',
@@ -211,5 +219,7 @@ export const STRINGS: Record<Lang, Copy> = {
     botLevel: 'Уровень бота',
     newLevel: 'Новый уровень',
     botThinking: 'Бот строит новое поле …',
+    time: 'Время',
+    winTime: 'Время: {t}',
   },
 };

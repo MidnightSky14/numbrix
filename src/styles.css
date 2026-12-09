@@ -395,6 +395,44 @@ input:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.timer svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.timer-running {
+  color: var(--accent-soft);
+  border-color: rgba(196, 181, 253, 0.35);
+}
+
+.win-card .win-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--accent-soft);
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -982,6 +1020,11 @@ input:focus-visible {
   .status-pill {
     font-size: 0.68rem;
     padding: 4px 8px;
+  }
+
+  .timer {
+    font-size: 0.72rem;
+    padding: 3px 8px 3px 7px;
   }
 }
 
