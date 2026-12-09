@@ -48,6 +48,7 @@ export type Copy = {
   botThinking: string;
   time: string;
   winTime: string;
+  startGame: string;
   modeGrid: string;
   modeGridDesc: string;
   modeCube: string;
@@ -107,6 +108,7 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'Der Bot baut ein neues Feld …',
     time: 'Zeit',
     winTime: 'Zeit: {t}',
+    startGame: 'Spiel starten',
     modeGrid: 'Klassisch',
     modeGridDesc: 'Flaches Feld · 12 Level',
     modeCube: 'Würfel',
@@ -164,6 +166,7 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'The bot is building a new grid …',
     time: 'Time',
     winTime: 'Time: {t}',
+    startGame: 'Start game',
     modeGrid: 'Classic',
     modeGridDesc: 'Flat grid · 12 levels',
     modeCube: 'Cube',
@@ -221,6 +224,7 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'Le bot construit une nouvelle grille …',
     time: 'Chrono',
     winTime: 'Chrono : {t}',
+    startGame: 'Jouer',
     modeGrid: 'Classique',
     modeGridDesc: 'Grille plate · 12 niveaux',
     modeCube: 'Cube',
@@ -277,6 +281,7 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'Бот строит новое поле …',
     time: 'Время',
     winTime: 'Время: {t}',
+    startGame: 'Играть',
     modeGrid: 'Классика',
     modeGridDesc: 'Плоское поле · 12 уровней',
     modeCube: 'Куб',

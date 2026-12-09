@@ -1048,6 +1048,7 @@ input:focus-visible {
   gap: 12px;
   width: 100%;
   max-width: 460px;
+  margin-bottom: 26px;
 }
 
 .mode-card {
