@@ -7,6 +7,8 @@ import {
   type CSSProperties,
   type PointerEvent as ReactPointerEvent,
 } from 'react';
+import CubeBoard from './CubeBoard';
+import { buildCubeBoard } from './game/cube.js';
 import { buildBoard, canComplete, safeNextMoves } from './game/hamiltonian.js';
 import type { Copy } from './i18n';
 import type { GameLevel } from './levels';
@@ -71,8 +73,13 @@ export default function Game({
   const clockMs = clock.key === level.id ? clock.ms : 0;
   const clockRunning = clock.key === level.id && clock.start > 0 && !clock.done;
 
+  const isCube = level.kind === 'cube';
+
   const board = useMemo(
-    () => buildBoard(level.rows, level.cols, level.barriers, level.clues),
+    () =>
+      level.kind === 'cube'
+        ? buildCubeBoard(level.n, level.barriers, level.clues)
+        : buildBoard(level.rows, level.cols, level.barriers, level.clues),
     [level],
   );
 
@@ -80,7 +87,14 @@ export default function Game({
   const filled = path.length;
   const win = filled === board.freeCount;
   const last = filled > 0 ? path[filled - 1] : -1;
-  const solvable = useMemo(() => canComplete(board, path, STATUS_BUDGET), [board, path]);
+  // Auf dem Würfel hilft der eingebaute Lösungspfad: Er ist immer ein gültiger
+  // Weg, auch wenn der Solver bei 54 Feldern sein Suchbudget verbraucht.
+  const solution = level.kind === 'cube' ? level.solution : null;
+  const onSolution = solution ? path.every((cell, index) => cell === solution[index]) : false;
+  const solvable = useMemo(
+    () => onSolution || canComplete(board, path, STATUS_BUDGET),
+    [board, onSolution, path],
+  );
 
   const clueBadges = useMemo(
     () =>
@@ -182,6 +196,14 @@ export default function Game({
 
   const revealHint = useCallback(() => {
     if (win) return;
+    if (solution && onSolution) {
+      const next = solution[path.length];
+      if (next !== undefined) {
+        setHints([next]);
+        setNote({ tone: 'info', text: path.length === 0 ? copy.noteHintStart : copy.noteHint });
+        return;
+      }
+    }
     const moves = safeNextMoves(board, path);
     if (moves.length === 0) {
       setHints([]);
@@ -190,7 +212,7 @@ export default function Game({
     }
     setHints(moves);
     setNote({ tone: 'info', text: path.length === 0 ? copy.noteHintStart : copy.noteHint });
-  }, [board, copy.noteHint, copy.noteHintStart, copy.noteStuck, path, win]);
+  }, [board, copy.noteHint, copy.noteHintStart, copy.noteStuck, onSolution, path, solution, win]);
 
   useEffect(() => {
     const stop = () => {
@@ -208,7 +230,7 @@ export default function Game({
     const onKeyDown = (event: KeyboardEvent) => {
       const arrow = ARROWS[event.key];
       if (arrow) {
-        if (win || filled === 0) return;
+        if (win || filled === 0 || level.kind === 'cube') return;
         event.preventDefault();
         const row = Math.floor(last / level.cols) + arrow[0];
         const col = (last % level.cols) + arrow[1];
@@ -250,12 +272,35 @@ export default function Game({
 
   const statusText = win ? copy.statusWon : solvable ? copy.statusOk : copy.statusStuck;
   const statusTone = win || solvable ? 'ok' : 'stuck';
-  const defaultNote = win ? copy.noteSolved : copy.noteStart;
+  const defaultNote = win ? copy.noteSolved : isCube ? copy.cubeNote : copy.noteStart;
   const nextLabel = isBot
     ? copy.newLevel
     : activeIndex === levels.length - 1
       ? copy.winAll
       : copy.winNext;
+
+  const winOverlay = win ? (
+    <div className="win">
+      <div className="win-card">
+        <p className="win-kicker">{copy.winKicker}</p>
+        <h2>{copy.winTitle}</h2>
+        <p>
+          {copy.winBody
+            .replace('{n}', String(board.freeCount))
+            .replace('{k}', String(board.clueCount))}
+        </p>
+        <p className="win-time">{copy.winTime.replace('{t}', formatTime(clockMs))}</p>
+        <div className="win-actions">
+          <button type="button" className="btn-soft" onClick={restart}>
+            {copy.winAgain}
+          </button>
+          <button type="button" className="btn-accent" onClick={onNext}>
+            {nextLabel}
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <div className="game">
@@ -316,6 +361,20 @@ export default function Game({
         </div>
 
         <section className="panel">
+          {isCube ? (
+            <CubeBoard
+              n={level.n}
+              barriers={level.barriers}
+              clues={level.clues}
+              board={board}
+              path={path}
+              hints={hints}
+              win={win}
+              copy={copy}
+              onPlace={place}
+              overlay={winOverlay}
+            />
+          ) : (
           <div className="board-shell">
             <div
               className="board"
@@ -444,30 +503,10 @@ export default function Game({
                 ))}
               </div>
 
-              {win && (
-                <div className="win">
-                  <div className="win-card">
-                    <p className="win-kicker">{copy.winKicker}</p>
-                    <h2>{copy.winTitle}</h2>
-                    <p>
-                      {copy.winBody
-                        .replace('{n}', String(board.freeCount))
-                        .replace('{k}', String(board.clueCount))}
-                    </p>
-                    <p className="win-time">{copy.winTime.replace('{t}', formatTime(clockMs))}</p>
-                    <div className="win-actions">
-                      <button type="button" className="btn-soft" onClick={restart}>
-                        {copy.winAgain}
-                      </button>
-                      <button type="button" className="btn-accent" onClick={onNext}>
-                        {nextLabel}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
+              {winOverlay}
             </div>
           </div>
+          )}
 
           <div className="board-actions">
             <button
@@ -519,7 +558,7 @@ export default function Game({
                     3
                   </text>
                 </svg>
-                <span className="step-title">{copy.howTo1}</span>
+                <span className="step-title">{isCube ? copy.cubeHowTo1 : copy.howTo1}</span>
               </div>
               <div className="step">
                 <svg viewBox="0 0 48 32" className="step-art" aria-hidden="true">
@@ -531,9 +570,9 @@ export default function Game({
                     strokeLinejoin="round"
                   />
                 </svg>
-                <span className="step-title">{copy.howTo2}</span>
+                <span className="step-title">{isCube ? copy.cubeHowTo2 : copy.howTo2}</span>
               </div>
-              <p className="step-tip">{copy.arrowTip}</p>
+              <p className="step-tip">{isCube ? copy.cubeArrowTip : copy.arrowTip}</p>
             </div>
           )}
         </section>
@@ -587,7 +626,7 @@ export default function Game({
             <span className="barrier-glyph" aria-hidden="true" />
             {copy.legendWall}
           </span>
-          <span>{copy.legendMoves}</span>
+          <span>{isCube ? copy.cubeLegendMoves : copy.legendMoves}</span>
         </footer>
       </div>
     </div>

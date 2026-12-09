@@ -48,6 +48,20 @@ export type Copy = {
   botThinking: string;
   time: string;
   winTime: string;
+  modeGrid: string;
+  modeGridDesc: string;
+  modeCube: string;
+  modeCubeDesc: string;
+  cubeLevel: string;
+  cubeNote: string;
+  cubeHowTo1: string;
+  cubeHowTo2: string;
+  cubeArrowTip: string;
+  cubeLegendMoves: string;
+  rotateLeft: string;
+  rotateRight: string;
+  rotateUp: string;
+  rotateDown: string;
 };
 
 export const STRINGS: Record<Lang, Copy> = {
@@ -93,6 +107,20 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'Der Bot baut ein neues Feld …',
     time: 'Zeit',
     winTime: 'Zeit: {t}',
+    modeGrid: 'Klassisch',
+    modeGridDesc: 'Flaches Feld · 12 Level',
+    modeCube: 'Würfel',
+    modeCubeDesc: 'Sechs Flächen · ein Pfad',
+    cubeLevel: 'Würfel-Level',
+    cubeNote: 'Drehe den Würfel und fülle alle sechs Flächen.',
+    cubeHowTo1: 'Über die Würfelkanten weiter',
+    cubeHowTo2: 'Alle sechs Flächen füllen',
+    cubeArrowTip: 'Ziehen dreht den Würfel. Klick setzt die nächste Zahl.',
+    cubeLegendMoves: 'Auch über die Würfelkanten',
+    rotateLeft: 'Nach links drehen',
+    rotateRight: 'Nach rechts drehen',
+    rotateUp: 'Nach oben drehen',
+    rotateDown: 'Nach unten drehen',
   },
   en: {
     brand: 'Numbrix',
@@ -136,6 +164,20 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'The bot is building a new grid …',
     time: 'Time',
     winTime: 'Time: {t}',
+    modeGrid: 'Classic',
+    modeGridDesc: 'Flat grid · 12 levels',
+    modeCube: 'Cube',
+    modeCubeDesc: 'Six faces · one path',
+    cubeLevel: 'Cube level',
+    cubeNote: 'Turn the cube and fill all six faces.',
+    cubeHowTo1: 'Continue across the cube edges',
+    cubeHowTo2: 'Fill all six faces',
+    cubeArrowTip: 'Drag to turn the cube. Click to place the next number.',
+    cubeLegendMoves: 'Across the cube edges too',
+    rotateLeft: 'Turn left',
+    rotateRight: 'Turn right',
+    rotateUp: 'Turn up',
+    rotateDown: 'Turn down',
   },
   fr: {
     brand: 'Numbrix',
@@ -179,6 +221,20 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'Le bot construit une nouvelle grille …',
     time: 'Chrono',
     winTime: 'Chrono : {t}',
+    modeGrid: 'Classique',
+    modeGridDesc: 'Grille plate · 12 niveaux',
+    modeCube: 'Cube',
+    modeCubeDesc: 'Six faces · un chemin',
+    cubeLevel: 'Niveau cube',
+    cubeNote: 'Tourne le cube et remplis les six faces.',
+    cubeHowTo1: 'Continue par-dessus les arêtes',
+    cubeHowTo2: 'Remplis les six faces',
+    cubeArrowTip: 'Glisse pour tourner le cube. Clique pour poser le nombre suivant.',
+    cubeLegendMoves: 'Aussi par-dessus les arêtes',
+    rotateLeft: 'Tourner à gauche',
+    rotateRight: 'Tourner à droite',
+    rotateUp: 'Tourner vers le haut',
+    rotateDown: 'Tourner vers le bas',
   },
   ru: {
     brand: 'Numbrix',
@@ -221,5 +277,19 @@ export const STRINGS: Record<Lang, Copy> = {
     botThinking: 'Бот строит новое поле …',
     time: 'Время',
     winTime: 'Время: {t}',
+    modeGrid: 'Классика',
+    modeGridDesc: 'Плоское поле · 12 уровней',
+    modeCube: 'Куб',
+    modeCubeDesc: 'Шесть граней · один путь',
+    cubeLevel: 'Уровень куба',
+    cubeNote: 'Вращай куб и заполни все шесть граней.',
+    cubeHowTo1: 'Продолжай через рёбра куба',
+    cubeHowTo2: 'Заполни все шесть граней',
+    cubeArrowTip: 'Тяни, чтобы вращать куб. Нажми, чтобы поставить число.',
+    cubeLegendMoves: 'И через рёбра куба',
+    rotateLeft: 'Повернуть влево',
+    rotateRight: 'Повернуть вправо',
+    rotateUp: 'Повернуть вверх',
+    rotateDown: 'Повернуть вниз',
   },
 };

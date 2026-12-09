@@ -1,10 +1,11 @@
 import { LANGS, type Copy, type Lang } from './i18n';
+import type { GameMode } from './levels';
 
 type Props = {
   copy: Copy;
   lang: Lang;
   onLang: (lang: Lang) => void;
-  onPlay: () => void;
+  onPlay: (mode: GameMode) => void;
 };
 
 export default function Home({ copy, lang, onLang, onPlay }: Props) {
@@ -30,9 +31,29 @@ export default function Home({ copy, lang, onLang, onPlay }: Props) {
           <span>◆</span>
         </div>
 
-        <button type="button" className="home-cta" onClick={onPlay}>
-          {copy.cta}
-        </button>
+        <div className="home-modes">
+          <button type="button" className="mode-card primary" onClick={() => onPlay('grid')}>
+            <span className="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M9 3v18M15 3v18M3 9h18M3 15h18" />
+              </svg>
+            </span>
+            <span className="mode-title">{copy.modeGrid}</span>
+            <span className="mode-desc">{copy.modeGridDesc}</span>
+          </button>
+
+          <button type="button" className="mode-card" onClick={() => onPlay('cube')}>
+            <span className="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2 21 7v10l-9 5-9-5V7z" />
+                <path d="M3 7l9 5 9-5M12 12v10" />
+              </svg>
+            </span>
+            <span className="mode-title">{copy.modeCube}</span>
+            <span className="mode-desc">{copy.modeCubeDesc}</span>
+          </button>
+        </div>
 
         <p className="home-note">{copy.ctaNote}</p>
 
