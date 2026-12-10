@@ -32,7 +32,9 @@ treffen drei Flächen zusammen. Dort sind die drei Eckfelder paarweise Nachbarn.
 
 - **12 feste Level**, von 6×6 bis 8×8. Die Barrikaden werden von Level zu Level mehr.
 - **Würfel-Modus:** ein drehbarer Würfel mit sechs Flächen (3×3 oder 4×4 je Fläche).
-  Ziehen dreht den Würfel, ein Klick setzt die nächste Zahl. Vier Drehknöpfe helfen.
+  Der Joystick dreht den Würfel, Ziehen neben dem Würfel auch. Über die Kacheln
+  ziehst du den Pfad mit dem Finger oder der Maus.
+  Der Pfad erscheint als violette „Schlange“ über die Flächen, ohne Zahlen.
 - **Bot:** Der Knopf `✦ Bot` baut immer neue, lösbare Level – im Feld und auf dem Würfel.
 - **Stoppuhr:** Sie startet beim ersten Zug und stoppt beim Sieg. Die Zeit steht im Sieg-Fenster.
 - **Tipp:** Violette Felder zeigen Züge, die den Rest nicht verbauen. Auf dem

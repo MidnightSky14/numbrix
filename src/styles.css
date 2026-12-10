@@ -367,6 +367,7 @@ input:focus-visible {
 }
 
 .meta-kicker {
+  white-space: nowrap;
   font-size: 0.66rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -389,6 +390,7 @@ input:focus-visible {
 }
 
 .meta-count {
+  white-space: nowrap;
   font-size: 0.86rem;
   font-weight: 700;
   color: var(--ink-soft);
@@ -1138,7 +1140,7 @@ input:focus-visible {
   width: 100%;
   display: grid;
   place-items: center;
-  padding: 46px 0 34px;
+  padding: 46px 0 46px;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -1200,9 +1202,28 @@ input:focus-visible {
 }
 
 .cube-grid {
+  position: relative;
+  z-index: 2;
   display: grid;
   width: 100%;
   height: 100%;
+}
+
+.cube-band {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.45));
+}
+
+.cube-band line {
+  stroke: var(--accent);
+  stroke-width: 0.42;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .cube-cell {
@@ -1248,11 +1269,6 @@ input:focus-visible {
     0 0 22px rgba(139, 92, 246, 0.65);
 }
 
-.cube-cell.filled {
-  background: rgba(139, 92, 246, 0.6);
-  color: #fff;
-}
-
 .cube-cell.can-go::after {
   content: '';
   position: absolute;
@@ -1267,6 +1283,7 @@ input:focus-visible {
 
 .cube-barrier {
   position: absolute;
+  z-index: 3;
   background: #ddd2f4;
   border-radius: 2px;
   opacity: 0.92;
@@ -1275,26 +1292,46 @@ input:focus-visible {
 
 .cube-controls {
   display: flex;
-  gap: 8px;
+  justify-content: center;
+  margin-top: 2px;
 }
 
-.cube-turn {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--ink-soft);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition:
-    border-color 0.16s ease,
-    color 0.16s ease;
+.joystick {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  background:
+    radial-gradient(closest-side, rgba(139, 92, 246, 0.16), transparent 78%),
+    rgba(255, 255, 255, 0.03);
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.55);
 }
 
-.cube-turn:hover {
-  border-color: rgba(196, 181, 253, 0.55);
-  color: #fff;
+.joystick:active {
+  cursor: grabbing;
+}
+
+.joystick-ring {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  border: 1px dashed rgba(196, 181, 253, 0.3);
+}
+
+.joystick-knob {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #e2d2ff, #a97dff);
+  box-shadow:
+    0 6px 16px -6px rgba(150, 90, 255, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  pointer-events: none;
 }
 
 @media (max-width: 420px) {

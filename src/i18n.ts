@@ -49,6 +49,7 @@ export type Copy = {
   time: string;
   winTime: string;
   startGame: string;
+  turnCube: string;
   modeGrid: string;
   modeGridDesc: string;
   modeCube: string;
@@ -109,6 +110,7 @@ export const STRINGS: Record<Lang, Copy> = {
     time: 'Zeit',
     winTime: 'Zeit: {t}',
     startGame: 'Spiel starten',
+    turnCube: 'Würfel drehen',
     modeGrid: 'Klassisch',
     modeGridDesc: 'Flaches Feld · 12 Level',
     modeCube: 'Würfel',
@@ -117,7 +119,7 @@ export const STRINGS: Record<Lang, Copy> = {
     cubeNote: 'Drehe den Würfel und fülle alle sechs Flächen.',
     cubeHowTo1: 'Über die Würfelkanten weiter',
     cubeHowTo2: 'Alle sechs Flächen füllen',
-    cubeArrowTip: 'Ziehen dreht den Würfel. Klick setzt die nächste Zahl.',
+    cubeArrowTip: 'Der Joystick dreht den Würfel. Über die Kacheln ziehst du den Pfad.',
     cubeLegendMoves: 'Auch über die Würfelkanten',
     rotateLeft: 'Nach links drehen',
     rotateRight: 'Nach rechts drehen',
@@ -167,6 +169,7 @@ export const STRINGS: Record<Lang, Copy> = {
     time: 'Time',
     winTime: 'Time: {t}',
     startGame: 'Start game',
+    turnCube: 'Turn the cube',
     modeGrid: 'Classic',
     modeGridDesc: 'Flat grid · 12 levels',
     modeCube: 'Cube',
@@ -175,7 +178,7 @@ export const STRINGS: Record<Lang, Copy> = {
     cubeNote: 'Turn the cube and fill all six faces.',
     cubeHowTo1: 'Continue across the cube edges',
     cubeHowTo2: 'Fill all six faces',
-    cubeArrowTip: 'Drag to turn the cube. Click to place the next number.',
+    cubeArrowTip: 'The joystick turns the cube. Drag across the tiles to draw the path.',
     cubeLegendMoves: 'Across the cube edges too',
     rotateLeft: 'Turn left',
     rotateRight: 'Turn right',
@@ -225,6 +228,7 @@ export const STRINGS: Record<Lang, Copy> = {
     time: 'Chrono',
     winTime: 'Chrono : {t}',
     startGame: 'Jouer',
+    turnCube: 'Tourner le cube',
     modeGrid: 'Classique',
     modeGridDesc: 'Grille plate · 12 niveaux',
     modeCube: 'Cube',
@@ -233,7 +237,7 @@ export const STRINGS: Record<Lang, Copy> = {
     cubeNote: 'Tourne le cube et remplis les six faces.',
     cubeHowTo1: 'Continue par-dessus les arêtes',
     cubeHowTo2: 'Remplis les six faces',
-    cubeArrowTip: 'Glisse pour tourner le cube. Clique pour poser le nombre suivant.',
+    cubeArrowTip: 'Le joystick tourne le cube. Glisse sur les cases pour tracer le chemin.',
     cubeLegendMoves: 'Aussi par-dessus les arêtes',
     rotateLeft: 'Tourner à gauche',
     rotateRight: 'Tourner à droite',
@@ -282,6 +286,7 @@ export const STRINGS: Record<Lang, Copy> = {
     time: 'Время',
     winTime: 'Время: {t}',
     startGame: 'Играть',
+    turnCube: 'Вращать куб',
     modeGrid: 'Классика',
     modeGridDesc: 'Плоское поле · 12 уровней',
     modeCube: 'Куб',
@@ -290,7 +295,7 @@ export const STRINGS: Record<Lang, Copy> = {
     cubeNote: 'Вращай куб и заполни все шесть граней.',
     cubeHowTo1: 'Продолжай через рёбра куба',
     cubeHowTo2: 'Заполни все шесть граней',
-    cubeArrowTip: 'Тяни, чтобы вращать куб. Нажми, чтобы поставить число.',
+    cubeArrowTip: 'Джойстик вращает куб. Веди по клеткам, чтобы рисовать путь.',
     cubeLegendMoves: 'И через рёбра куба',
     rotateLeft: 'Повернуть влево',
     rotateRight: 'Повернуть вправо',
